@@ -1,0 +1,96 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master, prueba]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Compilar la app web (Vite)
+        env:
+          PRO_SERVER: ${{ secrets.PRO_SERVER }}
+        run: npm run build
+
+      # android/ se genera aquí; si el repo ya trae una carpeta android/ vieja, se usa tal cual y apply la actualiza
+      - name: Crear proyecto Android
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+
+      # >>> Registra plugin, AMBOS widgets (resumen + reactor), recursos y permisos. Debe ir ANTES de compilar con Gradle.
+      - name: Aplicar plugin y widgets (apply-android)
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: node scripts/apply-android.mjs
+
+      - name: Sincronizar web con Android
+        run: npx cap sync android
+
+      - name: Revisar proyecto Android
+        run: node scripts/check-android.mjs
+
+      # Firma fija desde un secreto: así el APK nuevo se instala ENCIMA y no borra las llaves
+      - name: Firma del APK
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then mkdir -p ~/.android && echo "$KS" | base64 -d > ~/.android/debug.keystore
+          else echo "::error::Falta el secreto KEYSTORE_BASE64"; exit 1; fi
+
+      - name: Compilar APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          if ! ./gradlew assembleRelease --no-daemon 2>&1 | tee ../gradle.log; then
+            echo "===== CAUSA DEL ERROR ====="
+            grep -nE -A4 "error:|^e: |What went wrong|Duplicate|AAPT" ../gradle.log | head -60 | tee ../causa.txt
+            echo "::error::$(head -25 ../causa.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          fi
+
+      # Comprueba DENTRO del APK ya compilado que los dos widgets están en el manifiesto
+      - name: Verificar widgets dentro del APK
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          echo "APK: $APK"
+          AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n 1)
+          out=$("$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" 2>&1 || true)
+          echo "$out" | grep -E "JarvisWidgetProvider|JarvisReactorWidgetProvider" || true
+          if echo "$out" | grep -q "JarvisReactorWidgetProvider"; then
+            echo "✔ Reactor ARC y Resumen están en el APK"
+          elif echo "$out" | grep -q "JarvisWidgetProvider"; then
+            echo "::error::El APK trae el widget viejo pero NO el reactor"; exit 1
+          else
+            echo "::warning::No pude leer el manifiesto con aapt2; revisa manualmente"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+  <head>
+<script src="/js/trato.js"></script>
+<script>try{if(localStorage.getItem('jarvis_tema')==='claro')document.documentElement.classList.add('claro')}catch(e){}</script>
+<style>html.claro{filter:invert(1) hue-rotate(180deg)}#btn-tema{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:2147480000;height:48px;min-width:48px;border-radius:24px;border:1px solid #46d9ff;background:#0a2435;color:#fff;font:13px sans-serif}#larga{background:#03101a;color:#eefaff}#larga button{display:block;width:100%;min-height:52px;margin:8px 0;font-size:17px}</style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>J.A.R.V.I.S. HUD</title>
+    <meta name="description" content="HUD táctico Iron Man J.A.R.V.I.S. para celular en un solo index.html con Reactor ARC 3D cyan, telemetría en vivo e instalación PWA." />
+    <meta property="og:title" content="J.A.R.V.I.S. HUD" />
+    <meta property="og:description" content="HUD táctico Iron Man J.A.R.V.I.S. para celular en un solo index.html con Reactor ARC 3D cyan, telemetría en vivo e instalación PWA." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#02050a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="JARVIS HUD" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/css/core.css" />
+
+    <link rel="stylesheet" href="/css/hud.css" />
+  
+<link rel="stylesheet" href="/css/live.css" />
+<link rel="stylesheet" href="/css/stark.css" />
+<link rel="stylesheet" href="/css/fixes.css" />
+<link rel="stylesheet" href="/css/agenda.css" />
+    <link rel="stylesheet" href="/css/telefono.css" />
+    <link rel="stylesheet" href="/css/salud.css" />
+    <link rel="stylesheet" href="/css/dialogos.css" />
+    <link rel="stylesheet" href="/css/vida.css" />
+    <link rel="stylesheet" href="/css/perf.css" />
+    <link rel="stylesheet" href="/css/pro.css" />
+<style>/* Herramientas dentro de la misma app: sin segundo reactor ni segundo chat */
+.hud-matrix,.hud-header,#gemini-keys-bar,#gemini-query-form,.boot-banner{display:none!important}
+#hud-top-hero{height:auto!important;min-height:0!important}</style>
+<link rel="stylesheet" href="/css/extras.css" />
+  <link rel="stylesheet" href="/css/inicio.css" />
+  </head>
+  <body>
+<button id="btn-tema" type="button" aria-label="Cambiar modo claro u oscuro">🌙 v5.1</button>
+<script>(()=>{const b=document.getElementById('btn-tema'),h=document.documentElement,pintar=()=>{b.textContent=(h.classList.contains('claro')?'☀️':'🌙')+' v5.1'};b.onclick=()=>{const c=h.classList.toggle('claro');try{localStorage.setItem('jarvis_tema',c?'claro':'oscuro')}catch(e){}pintar()};pintar()})()</script>
+    <canvas id="space-canvas" aria-hidden="true"></canvas>
+    <div class="hud-grid-overlay" aria-hidden="true"></div>
+    <div class="hud-vignette" aria-hidden="true"></div>
+    <div id="v4-bg" aria-hidden="true"><canvas id="v4-cv"></canvas></div>
+    <div class="v4-ov" id="v4-ov" role="dialog" aria-modal="true" aria-live="polite">
+      <div class="v4-orb" id="o-orb" aria-hidden="true"></div>
+      <div class="v4-big" id="o-t" style="font-size:clamp(30px,9vw,60px)"></div>
+      <div class="v4-p" id="o-x" style="max-width:520px"></div>
+      <div class="v4-row" style="width:100%;max-width:520px"><button class="v4-btn" id="o-a" type="button"></button><button class="v4-btn ghost" id="o-b" type="button">Salir</button></div>
+    </div>
+
+    <!-- 3 VENTANAS: barra inferior -->
+    <nav class="vent-tabs" id="vent-tabs" aria-label="Ventanas de J.A.R.V.I.S.">
+      <button class="vent-tab active" type="button" data-vent-tab="1" aria-controls="vent-1">Dinero</button>
+      <button class="vent-tab" type="button" data-vent-tab="2" aria-controls="vent-2">Vida</button>
+      <button class="vent-tab" type="button" data-vent-tab="4" aria-controls="vent-4">Salud</button>
+    </nav>
+    <div id="toast-stack" role="status" aria-live="polite"></div>
+    <div class="boot-banner" id="boot-banner" role="button" tabindex="0" aria-label="Mensaje de arranque de J.A.R.V.I.S.">
+      <span id="boot-banner-text"></span>
+      <span class="boot-hint" id="boot-banner-hint">Toque para escuchar a j.A.R.V.I.S.</span>
+    </div>
+
+    <div class="hud-shell">
+      <div class="vent-pane active" id="vent-1" data-vent="1">
+      <div class="hud-hero-viewport" id="hud-top-hero">
+        <div class="hud-top-stack">
+          <!-- Top Tactical Header -->
+          <header class="hud-header">
+            <div class="brand-block">
+              <div class="brand-emblem" aria-hidden="true"></div>
+              <span class="brand-title">J.A.R.V.I.S.</span>
+            </div>
+
+            <div class="header-actions">
+              <div id="alert-chip" class="alert-banner-chip" role="status" aria-live="polite">
+                <span id="alert-chip-text">Alerta activa</span>
+              </div>
+              <button id="lite-chip" class="lite-chip" type="button" aria-label="Modo ligero activo. Tocar para volver al modo normal">Modo ligero</button>
+              <button id="btn-sound" class="btn-hud-mini" type="button" aria-label="Alternar audio táctico">
+                Audio on
+              </button>
+              <button id="btn-install-top" class="btn-hud-mini btn-install-top" type="button" aria-label="Instalar como aplicación">
+                Instalar
+              </button>
+            </div>
+          </header>
+
+        <!-- Sistema de 5 Llaves Gemini -->
+        <section class="gemini-keys-bar" id="gemini-keys-bar" aria-label="Sistema de 5 llaves Gemini">
+          <input
+            id="gemini-key-1"
+            class="gemini-key-input"
+            type="password"
+            value=""
+            placeholder="Llave 1"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Llave 1 Gemini"
+          />
+          <input
+            id="gemini-key-2"
+            class="gemini-key-input"
+            type="password"
+            value=""
+            placeholder="Llave 2"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Llave 2 Gemini"
+          />
+          <input
+            id="gemini-key-3"
+            class="gemini-key-input"
+            type="password"
+            value=""
+            placeholder="Llave 3"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Llave 3 Gemini"
+          />
+          <input
+            id="gemini-key-4"
+            class="gemini-key-input"
+            type="password"
+            value=""
+            placeholder="Llave 4"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Llave 4 Gemini"
+          />
+          <input
+            id="gemini-key-5"
+            class="gemini-key-input"
+            type="password"
+            value=""
+            placeholder="Llave 5"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Llave 5 Gemini"
+          />
+          <button id="btn-save-keys" class="btn-save-keys" type="button">Guardar</button>
+          <div id="gemini-conn-status" class="gemini-conn-status" role="status" aria-live="polite">Modo offline (sin llave)</div>
+        </section>
+
+        <!-- Comando rápido J.A.R.V.I.S. Gemini -->
+        <form class="gemini-query-bar" id="gemini-query-form">
+          <input
+            id="gemini-prompt"
+            class="gemini-prompt-input"
+            type="text"
+            placeholder="Comando J.A.R.V.I.S. IA..."
+            autocomplete="off"
+            aria-label="Comando para Gemini"
+          />
+          <button id="btn-ask-gemini" class="btn-ask-gemini" type="submit">Enviar IA</button>
+          <button id="btn-mic" class="btn-ask-gemini btn-mic" type="button" aria-label="Hablar con J.A.R.V.I.S.">Voz</button>
+        </form>
+        <button id="lv-resumen" type="button" aria-label="Resumen de mi día"></button>
+      <button id="lv-bk" type="button">Hace más de 7 días sin respaldo. Toque para guardar uno ahora.</button>
+      </div>
+
+      <!-- Main 3-Column Full-Screen Matrix -->
+      <main class="hud-matrix">
+
+        <!-- Center Column: Giant 3D Glowing Pulsing Spinning ARC Reactor -->
+        <section class="reactor-stage" aria-label="Reactor ARC 3D">
+          <div class="reactor-top-readout">
+            <span>ARC mark vii</span>
+            <strong id="reactor-gw">3.42 GW</strong>
+          </div>
+
+          <div class="reactor-perspective" id="reactor-touch-zone" role="button" tabindex="0" aria-label="Activar pulso del Reactor ARC">
+            <div class="reactor-aura"></div>
+            <div class="arc-reactor-3d" id="arc-reactor">
+              <div class="arc-ring ring-outer"></div>
+              <div class="arc-ring ring-coils"></div>
+              <div class="arc-ring ring-conduit"></div>
+              <div class="arc-ring ring-triangle">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <polygon points="50,12 88,78 12,78" fill="none" stroke="currentColor" stroke-width="4" style="color: var(--cyan-bright);" stroke-linejoin="round" />
+                  <polygon points="50,88 88,22 12,22" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--cyan); opacity: 0.55;" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="arc-ring ring-core"></div>
+            </div>
+          </div>
+
+          <div class="reactor-bottom-readout">
+            <span class="reactor-stat-pill" id="reactor-status-text">Núcleo estable</span>
+            <span class="reactor-tap-hint">Toque · gira 3d</span>
+          </div>
+        </section>
+
+        <!-- Right Column: RADAR, SISTEMA, TOKENS, RELOJ -->
+        <section class="hud-col" aria-label="Paneles de radar, sistema, tokens y reloj">
+          <button class="hud-panel radar-panel" id="panel-radar" type="button">
+            <div class="panel-label" style="width: 100%;">
+              <span>Radar</span>
+              <span class="panel-tag" id="radar-contacts-count">3 Obj</span>
+            </div>
+            <div class="radar-wrap">
+              <canvas id="radar-canvas" width="160" height="160"></canvas>
+            </div>
+          </button>
+
+          <button class="hud-panel" id="panel-sistema" type="button" data-modal="sistema">
+            <div class="panel-label">
+              <span>Sistema</span>
+              <span class="panel-tag" id="tag-net">Online</span>
+            </div>
+            <div class="panel-value" id="val-sistema">98%</div>
+            <div class="panel-sub" id="sub-sistema">--</div>
+          </button>
+
+          <button class="hud-panel" id="panel-tokens" type="button" data-modal="tokens">
+            <div class="panel-label">
+              <span>Tokens</span>
+              <span class="panel-tag" id="tag-tokens-pct">84%</span>
+            </div>
+            <div class="panel-value" id="val-tokens">84.2K</div>
+            <div class="panel-sub" id="sub-tokens">Max 100k</div>
+          </button>
+
+          <button class="hud-panel live-panel" id="lv-hoy" type="button"><div class="panel-label"><span>Hoy</span><span class="panel-tag" id="lv-hoy-tag">--</span></div><div class="panel-value" id="lv-hoy-v">--</div><div class="panel-sub" id="lv-hoy-s"></div></button>
+          <button class="hud-panel live-panel" id="lv-reto" type="button"><div class="panel-label"><span>Reto 30</span><span class="panel-tag" id="lv-reto-tag">--</span></div><div class="panel-value" id="lv-reto-v">--</div><div><div class="panel-sub" id="lv-reto-s"></div><div class="panel-micro-bar"><div class="panel-micro-fill" id="lv-reto-b" style="width:0%"></div></div></div></button>
+          <button class="hud-panel live-panel" id="lv-next" type="button"><div class="panel-label"><span>Próximo</span><span class="panel-tag">Sigue</span></div><div class="panel-value" id="lv-next-v">--</div><div class="panel-sub" id="lv-next-s"></div></button>
+          <div class="hud-panel" id="panel-reloj" aria-live="off">
+            <div class="panel-label">
+              <span>Reloj</span>
+              <span class="panel-tag" id="tag-tz">Local</span>
+            </div>
+            <div class="panel-value" id="val-reloj">00:00:00</div>
+            <div class="panel-sub" id="sub-reloj">--- -- ---</div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Section: 4 Neon Bars + Giant Mobile Buttons + Install App CTA -->
+      <footer class="hud-footer">
+        <div class="neon-bars-grid" aria-label="Barras de estado neón">
+          <div class="neon-bar-card" id="bar-card-energia">
+            <div class="neon-bar-head">
+              <span>Energía</span>
+              <span class="neon-bar-val" id="bar-val-energia">92%</span>
+            </div>
+            <div class="neon-track">
+              <div class="neon-fill" id="bar-fill-energia" style="width: 92%"></div>
+            </div>
+          </div>
+
+          <div class="neon-bar-card" id="bar-card-tokens">
+            <div class="neon-bar-head">
+              <span>Tokens</span>
+              <span class="neon-bar-val" id="bar-val-tokens">84%</span>
+            </div>
+            <div class="neon-track">
+              <div class="neon-fill" id="bar-fill-tokens" style="width: 84%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="giant-controls" aria-label="Botones táctiles principales">
+          <button class="btn-giant" id="btn-impulso" type="button">
+            <span>Impulso</span>
+            <span class="sub">+Energía</span>
+          </button>
+          <button class="btn-giant btn-alert-toggle" id="btn-alerta" type="button" aria-pressed="false">
+            <span>Alerta</span>
+            <span class="sub" id="sub-btn-alerta">Normal</span>
+          </button>
+        </div>
+
+        <div class="install-cta-row" id="install-cta-row">
+          <button class="btn-install-giant" id="btn-install-giant" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Instalar como app</span>
+          </button>
+        </div>
+      </footer>
+      </div>
+
+      <!-- 10 Holographic Modules Below the Reactor -->
+      <section class="holo-modules-section" id="holo-modules" aria-label="Módulos holográficos J.A.R.V.I.S.">
+        <div class="holo-section-header">
+          <span class="holo-section-title">Ventana 1 · sistemas tácticos j.A.R.V.I.S. · modo offline activo</span>
+          <a href="#hud-top-hero" class="btn-hud-mini" style="text-decoration:none;">↑ Reactor</a>
+        </div>
+
+        <div class="holo-grid">
+          <!-- 22. BATERÍA BAJA · MODO LIGERO -->
+          <article class="holo-card" id="mod-bateria">
+            <div class="holo-card-head">
+              <h2 class="holo-card-title">Batería baja · modo ligero</h2>
+              <span class="holo-card-num">22</span>
+            </div>
+            <div class="holo-grid-2">
+              <div class="holo-stat-box">
+                <span class="holo-stat-label">Batería</span>
+                <span class="holo-stat-val" id="lite-bat-val">--</span>
+              </div>
+              <div class="holo-stat-box">
+                <span class="holo-stat-label">Modo actual</span>
+                <span class="holo-stat-val" id="lite-mode-val">Normal</span>
+              </div>
+            </div>
+            <div class="holo-grid-3" id="lite-buttons">
+              <button class="btn-holo-giant secondary active" type="button" data-lite="auto">Auto</button>
+              <button class="btn-holo-giant secondary" type="button" data-lite="on">Ligero</button>
+              <button class="btn-holo-giant secondary" type="button" data-lite="off">Normal</button>
+            </div>
+            <div class="holo-output" id="lite-note"></div>
+          </article>
+        </div>
+      </section>
+      </div>
+      <div class="vent-pane" id="vent-2" data-vent="2">
+        <section class="holo-modules-section" id="vida-tools" aria-label="Herramientas del día a día">
+          <div class="holo-section-header"><span class="holo-section-title">Herramientas</span></div>
+          <div class="holo-grid" id="vida-grid"></div>
+        </section>
+      </div>
+      <div class="vent-pane" id="vent-4" data-vent="4">
+        <h2 class="v4-head">Ventana 3 · mi cuerpo y mi vida</h2>
+        <section class="v4-card wide" aria-label="Reto de hoy">
+          <div class="v4-big" id="c-day">Día 1/30</div>
+          <div class="v4-p" id="c-status" style="text-align:center"></div>
+          <button class="v4-btn" id="w-start" type="button">Empezar 10 minutos</button>
+        </section>
+        <h2 class="v4-head">Mi día</h2>
+        <div class="v4-grid">
+          <article class="v4-card wide" id="mod-midia"><h3>Mi día · JARVIS le habla</h3>
+            <div class="v4-list" id="d-slots" style="max-height:none"></div>
+            <div class="v4-row"><button class="v4-btn ghost" id="d-toggle" type="button">Avisos on</button><button class="v4-btn ghost" id="d-test" type="button">Probar voz</button></div>
+            <div class="v4-mu">Habla a la hora en punto (6 AM, 9 AM, 12 PM, 6 PM, 9 PM) mientras la app esté abierta. Si la abre dentro de la hora, se lo dice igual. Si el navegador bloquea la voz, toca cualquier botón y Jarvis se lo dice. Con PROBAR VOZ compruebas que suena.</div>
+          </article>
+          <article class="v4-card wide" id="mod-buenas"><h3>3 Cosas buenas de hoy</h3>
+            <input class="v4-in" id="d-g1" placeholder="1. Algo bueno que hice" aria-label="Cosa buena 1"><input class="v4-in" id="d-g2" placeholder="2. Otra cosa buena" aria-label="Cosa buena 2"><input class="v4-in" id="d-g3" placeholder="3. Otra más" aria-label="Cosa buena 3">
+            <button class="v4-btn" id="d-gsave" type="button">Guardar mis 3 cosas buenas</button>
+          </article>
+        </div>
+        <h2 class="v4-head">Mi tiempo</h2>
+        <div class="v4-grid">
+          <article class="v4-card wide" id="mod-tareas3"><h3>Mis 3 tareas de hoy</h3>
+            <div id="t-list" style="display:flex;flex-direction:column;gap:12px"></div>
+          </article>
+          <article class="v4-card" id="mod-foco"><h3>Enfoque 25 min</h3>
+            <div class="v4-big" id="f-clock">25:00</div><div class="v4-p" id="f-info"></div>
+            <div class="v4-row"><button class="v4-btn" id="f-go" type="button">Enfoque 25 min</button><button class="v4-btn ghost" id="f-stop" type="button">Parar</button></div>
+          </article>
+          <article class="v4-card" id="mod-cinco"><h3>Solo 5 minutos</h3>
+            <div class="v4-p">¿No arranca? Prometa solo 5 minutos. Lo difícil es empezar.</div>
+            <div class="v4-big" id="c5-clock" style="font-size:clamp(40px,13vw,72px)">5:00</div><div class="v4-p" id="c5-info"></div>
+            <button class="v4-btn hot" id="c5-go" type="button">Empezar 5 min</button>
+          </article>
+          <article class="v4-card" id="mod-dos"><h3>Regla de 2 minutos</h3>
+            <div class="v4-p">Si toma menos de 2 minutos, se hace YA.</div>
+            <input class="v4-in" id="r2-in" placeholder="¿Qué hace en 2 minutos?" aria-label="Tarea de 2 minutos">
+            <div class="v4-big" id="r2-clock" style="font-size:clamp(40px,13vw,72px)">2:00</div>
+            <button class="v4-btn" id="r2-go" type="button">2 Minutos ya</button>
+          </article>
+          <article class="v4-card" id="mod-excusa"><h3>Detector de excusas</h3>
+            <div class="v4-row"><input class="v4-in" id="x-in" placeholder="Mi excusa es..." aria-label="Mi excusa"><button class="v4-btn ghost" id="x-mic" type="button">Voz</button></div>
+            <button class="v4-btn" id="x-go" type="button">Detectar</button><div class="v4-p" id="x-out"></div>
+          </article>
+          <article class="v4-card" id="mod-recuerda"><h3>JARVIS, recuérdame</h3>
+            <div class="v4-row"><input class="v4-in" id="e-in" placeholder="recuérdame mañana a las 8 llamar a Pedro" aria-label="Recordatorio"><button class="v4-btn ghost" id="e-mic" type="button">Voz</button></div>
+            <button class="v4-btn" id="e-add" type="button">Guardar recordatorio</button><div class="v4-list" id="e-list" data-lenis-prevent></div>
+          </article>
+          <article class="v4-card wide" id="mod-bloques"><h3>Horario 6 am a 9 pm</h3>
+            <div class="v4-list" id="h-list" style="max-height:none"></div>
+            <div class="v4-row"><button class="v4-btn ghost" id="h-edit" type="button">Editar horario</button><button class="v4-btn ghost" id="h-reset" type="button">Restaurar</button></div>
+          </article>
+        </div>
+        <h2 class="v4-head">Mi cuerpo</h2>
+        <div class="v4-grid">
+          <article class="v4-card" id="mod-ejercicio"><h3>Ejercicio 10 min · sin gym</h3>
+            <div class="v4-p">20 sentadillas, 10 flexiones y 30 segundos de plancha. Repita las rondas hasta que suene el minuto 10.</div>
+            <div class="v4-big" id="w-clock" style="font-size:clamp(40px,13vw,72px)">10:00</div>
+            <div class="v4-p" id="w-step" style="text-align:center;font-weight:800">Toque empezar.</div>
+            <div class="v4-row"><button class="v4-btn" id="w-done" type="button">Hecho</button><button class="v4-btn ghost" id="w-stop" type="button">Terminar</button></div>
+          </article>
+          <article class="v4-card" id="mod-reto"><h3>Reto 30 días</h3>
+            <div class="v4-days" id="c-grid"></div><div class="v4-p" id="c-info"></div>
+            <div class="v4-row"><button class="v4-btn" id="c-mark" type="button">Marcar hoy</button><button class="v4-btn ghost" id="c-reset" type="button">Reiniciar</button></div>
+          </article>
+          <article class="v4-card" id="mod-agua"><h3>Agua cada hora</h3>
+            <div class="v4-p" id="a-info"></div>
+            <div class="v4-row"><button class="v4-btn" id="a-drink" type="button">Ya tomé agua +1</button><button class="v4-btn ghost" id="a-toggle" type="button">Aviso on</button></div>
+            <div class="v4-mu">Avisa en punto, de 6 AM a 10 PM, mientras la app esté abierta.</div>
+          </article>
+          <article class="v4-card" id="mod-animo"><h3>¿Cómo se siente, Señor?</h3>
+            <div class="v4-p">Dígame cómo está y le calmo en 5 minutos.</div>
+            <div class="v4-row3"><button class="v4-btn ghost" data-calm="estres" type="button">Estrés</button><button class="v4-btn ghost" data-calm="triste" type="button">Triste</button><button class="v4-btn ghost" data-calm="enojo" type="button">Enojo</button></div>
+            <div class="v4-row"><input class="v4-in" id="m-in" placeholder="Escriba: estoy estresado..." aria-label="Cómo me siento"><button class="v4-btn ghost" id="m-mic" type="button">Voz</button></div>
+            <button class="v4-btn hot" id="m-nogana" type="button">No tengo ganas</button>
+          </article>
+        </div>
+        <h2 class="v4-head">Mi vida</h2>
+        <div class="v4-grid">
+          <article class="v4-card" id="mod-premio"><h3>Premio del día</h3>
+            <div class="v4-big" id="p-n" style="font-size:clamp(40px,12vw,64px)">0/3</div>
+            <div class="v4-p" id="p-info"></div>
+            <input class="v4-in" id="p-in" placeholder="Mi premio (ej. un helado)" aria-label="Mi premio">
+            <div class="v4-row"><button class="v4-btn" id="p-claim" type="button">Reclamar premio</button><button class="v4-btn ghost" id="p-go" type="button">Ver mis 3 tareas</button></div>
+          </article>
+          <article class="v4-card" id="mod-mama"><h3>Llamar a mi mamá</h3>
+            <div class="v4-p" id="ma-info"></div>
+            <input class="v4-in" id="ma-ph" type="tel" placeholder="Su número (+505...)" aria-label="Número de mamá">
+            <select class="v4-in" id="ma-ev" aria-label="Cada cuántos días"><option value="1">Cada día</option><option value="2">Cada 2 días</option><option value="3">Cada 3 días</option><option value="7">Cada semana</option></select>
+            <div class="v4-row"><a class="v4-btn" id="ma-call" href="#">Llamar</a><button class="v4-btn ghost" id="ma-done" type="button">Ya llamé</button></div>
+          </article>
+          <article class="v4-card" id="mod-cumple"><h3>Cumpleaños</h3>
+            <input class="v4-in" id="b-n" placeholder="Nombre" aria-label="Nombre"><input class="v4-in" id="b-d" type="date" aria-label="Fecha de cumpleaños"><input class="v4-in" id="b-ph" type="tel" placeholder="WhatsApp (opcional)" aria-label="WhatsApp">
+            <button class="v4-btn" id="b-add" type="button">Guardar</button><div class="v4-list" id="b-list" data-lenis-prevent></div>
+          </article>
+          <article class="v4-card" id="mod-gasto"><h3>Mi dinero personal</h3>
+            <div class="v4-row3" id="g-tot"></div>
+            <div class="v4-row"><input class="v4-in" id="g-a" type="number" min="0" step="any" inputmode="decimal" placeholder="Monto" aria-label="Monto gastado"><select class="v4-in" id="g-c" aria-label="Moneda"><option value="USD">$</option></select></div>
+            <select class="v4-in" id="g-k" aria-label="Categoría"><option>Comida</option><option>Transporte</option><option>Casa</option><option>Salud</option><option>Ocio</option><option>Otros</option></select>
+            <button class="v4-btn" id="g-add" type="button">Anotar gasto</button><div class="v4-list" id="g-list" data-lenis-prevent></div>
+          </article>
+          <article class="v4-card" id="mod-nueva"><h3>1 Cosa nueva · 2 min</h3>
+            <div class="v4-p" id="n-t" style="font-weight:800;color:var(--g1)"></div><div class="v4-p" id="n-x"></div><div class="v4-mu" id="n-a"></div>
+            <div class="v4-big" id="n-clock" style="font-size:clamp(34px,11vw,56px)">2:00</div>
+            <div class="v4-row"><button class="v4-btn" id="n-go" type="button">Empezar 2 min</button><button class="v4-btn ghost" id="n-ok" type="button">Ya la aprendí</button></div>
+          </article>
+          <article class="v4-card" id="mod-ideas"><h3>Mis ideas guardadas</h3>
+            <div class="v4-row"><input class="v4-in" id="i-in" placeholder="Escriba o dicte su idea" aria-label="Idea"><button class="v4-btn ghost" id="i-mic" type="button">Voz</button></div>
+            <button class="v4-btn" id="i-add" type="button">Guardar idea</button><div class="v4-list" id="i-list" data-lenis-prevent></div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for Quick Edits & PWA Install Guide -->
+    <div class="hud-modal-backdrop" id="hud-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hud-modal-title">
+      <div class="hud-modal">
+        <div class="hud-modal-head">
+          <h2 class="hud-modal-title" id="hud-modal-title">Control táctico</h2>
+          <button class="btn-hud-mini" id="hud-modal-close" type="button" aria-label="Cerrar panel">Cerrar</button>
+        </div>
+        <div class="hud-modal-body" id="hud-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Núcleo J.A.R.V.I.S.: pantalla principal de voz/visión (public/jarvis-core.js) -->
+    <script src="/js/mark8.js"></script>
+    <script src="/js/comandos.js"></script>
+    <script src="/js/jarvis-brain.js"></script>
+    <script src="/js/parte2.js"></script>
+    <script src="/js/memoria.js"></script>
+    <script src="/js/tv.js"></script>
+    <script src="/js/legacy-stub.js"></script>
+    <script src="/env-llaves.js"></script>
+    <script src="/js/pro.js"></script>
+    <script src="/js/jefe.js"></script>
+    <script src="/js/ayuda.js"></script>
+    <script src="/js/gateway.js"></script>
+<script src="/js/sync.js"></script>
+<script src="/js/tts-core.js"></script>
+<script src="/js/wake-core.js"></script>
+<script src="/js/lock-core.js"></script>
+<script src="/js/llaves.js"></script>
+<script src="/js/cerebros.js"></script>
+<script src="/js/cerebro.js"></script>
+<script src="/js/frases.js"></script>
+<script src="/js/core.js"></script>
+    <script src="/js/hud.js"></script>
+
+
+<script src="/js/v4-motor.js"></script>
+<script src="/js/v4-panel.js"></script>
+  <script src="/js/live.js"></script>
+  <script src="/js/monto.js"></script>
+<script src="/js/agenda-core.js"></script>
+<script src="/js/agenda.js"></script>
+<script src="/js/iniciativa.js"></script>
+<script src="/js/seguridad.js"></script>
+<script src="/js/cofre.js"></script>
+<script src="/js/lock.js"></script>
+
+  <script src="/js/brief.js"></script>
+  <script src="/js/plan.js"></script>
+
+  <script src="/js/bgwake.js"></script>
+  <script src="/js/listen-once.js"></script>
+  <script src="/js/widget-bridge.js"></script>
+  <script src="/js/tel-core.js"></script>
+  <script src="/js/telefono.js"></script>
+  <script src="/js/salud.js"></script>
+  <script src="/js/vida.js"></script>
+  <script src="/js/perf.js"></script>
+  <script src="/js/funciones/crear-documentos.js"></script>
+  <script src="/js/funciones/personalidad-vision.js"></script>
+  <script src="/js/funciones/telefono-archivos.js"></script>
+  <script src="/js/funciones/notificaciones-gym.js"></script>
+  <script src="/js/funciones/memoria-noticias.js"></script>
+  <script src="/js/ahorro.js"></script>
+  <script src="/js/extras.js"></script>
+  <script src="/js/academia.js"></script>
+  <script src="/js/inicio.js"></script>
+
+  <script src="/js/urgente.js"></script>
+<script src="/js/micro.js"></script>
+<script src="/js/largas-prog2.js"></script>
+<script src="/js/largas-prog3.js"></script>
+<script src="/js/largas-prog4.js"></script>
+<script src="/js/largas-ingles.js"></script>
+<script src="/js/largas-dinero.js"></script>
+<script src="/js/largas-vibe.js"></script>
+<script src="/js/largas-disciplina.js"></script>
+<script src="/js/largas.js"></script>
+<script src="/js/memoria-total.js"></script>
+<script src="/js/report-core.js"></script>
+<script src="/js/report.js"></script>
+<script src="/js/v5.js"></script>
+<script src="/js/gastos-resumen.js"></script>
+<script src="/js/vida-resumen.js"></script>
+<script src="/js/reto10.js"></script>
+<script src="/js/mark-arc.js"></script>
+<script src="/js/v9.js"></script>
+<script src="/js/v10.js"></script>
+</body>
+</html>

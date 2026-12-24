@@ -1,0 +1,91 @@
+/* J.A.R.V.I.S. STARK HUD — capa visual unificada (va al final, manda sobre todo) */
+:root{--s-cy:#00e5ff;--s-cy2:#4df3ff;--s-red:#ff3b30;--s-gold:#ffb300;--s-bg:#02060c;--s-glass:rgba(6,22,34,.55);--s-line:rgba(0,229,255,.28);--s-glow:0 0 18px rgba(0,229,255,.35)}
+html,body{background:var(--s-bg)!important;color:#d8faff!important;font-family:'Rajdhani','Segoe UI',sans-serif!important;letter-spacing:normal}
+body{background-image:radial-gradient(ellipse at 50% 0%,rgba(0,140,180,.22),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(255,59,48,.08),transparent 55%),repeating-linear-gradient(0deg,rgba(0,229,255,.035) 0 1px,transparent 1px 3px)!important;background-attachment:fixed!important}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 40%,#000 0,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 0,transparent 75%)}
+body::after{content:"";position:fixed;left:0;right:0;top:-20%;height:20%;pointer-events:none;z-index:9999;background:linear-gradient(180deg,transparent,rgba(0,229,255,.07),transparent);animation:s-scan 7s linear infinite}
+@keyframes s-scan{to{transform:translateY(600%)}}
+h1,h2,h3,.holo-card-title,.panel-label,.holo-sub-title,.v4-head{font-family:'Orbitron',sans-serif!important;text-transform:none;letter-spacing:normal;color:var(--s-cy)!important;text-shadow:0 0 10px rgba(0,229,255,.55)}
+/* Cabecera y llaves compactas */
+.hud-header{background:linear-gradient(180deg,rgba(0,229,255,.10),transparent)!important;border:0!important;border-bottom:1px solid var(--s-line)!important;box-shadow:0 8px 30px -18px var(--s-cy)}
+.gemini-keys-bar{background:var(--s-glass)!important;border:1px solid var(--s-line)!important;border-radius:10px;padding:4px 10px!important;font-size:14px;opacity:.85}
+/* Paneles de vidrio con esquinas Stark */
+.hud-panel,.holo-card,.v4-card,.holo-stat-box,.hud-modal-body{position:relative;background:linear-gradient(145deg,rgba(8,32,48,.62),rgba(2,10,18,.72))!important;border:1px solid var(--s-line)!important;border-radius:14px!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 30px rgba(0,229,255,.05),0 10px 40px -20px #000,var(--s-glow);transition:transform .25s,box-shadow .25s,border-color .25s}
+.hud-panel::before,.holo-card::before,.v4-card::before{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;background:linear-gradient(var(--s-cy),var(--s-cy)) top left/18px 2px no-repeat,linear-gradient(var(--s-cy),var(--s-cy)) top left/2px 18px no-repeat,linear-gradient(var(--s-cy),var(--s-cy)) bottom right/18px 2px no-repeat,linear-gradient(var(--s-cy),var(--s-cy)) bottom right/2px 18px no-repeat;filter:drop-shadow(0 0 4px var(--s-cy))}
+.hud-panel:hover,.holo-card:hover,.v4-card:hover{transform:translateY(-2px);border-color:var(--s-cy2)!important;box-shadow:inset 0 0 40px rgba(0,229,255,.09),0 14px 44px -18px #000,0 0 26px rgba(0,229,255,.5)}
+.panel-value,.holo-stat-val,.holo-card-num,.v4-big{font-family:'Orbitron',sans-serif!important;color:#fff!important;text-shadow:0 0 14px var(--s-cy)}
+.panel-tag,.panel-sub,.holo-stat-label,.holo-note,.v4-p{color:rgba(190,240,255,.6)!important;font-size:.82em}
+/* Reactor ARC: aro rojo-dorado latiendo */
+.reactor-stage{filter:drop-shadow(0 0 28px rgba(0,229,255,.55))}
+.arc-ring{border-color:var(--s-cy)!important;box-shadow:0 0 22px var(--s-cy),inset 0 0 22px rgba(0,229,255,.4)!important}
+.reactor-stage::after{content:"";position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(0,229,255,.25) 35%,transparent 70%);animation:s-pulse 3.2s ease-in-out infinite}
+@keyframes s-pulse{50%{opacity:.35;transform:translate(-50%,-50%) scale(1.12)}}
+/* Barras de energía */
+.neon-track{background:rgba(0,229,255,.1)!important;border-radius:99px;overflow:hidden}
+.neon-fill,.panel-micro-fill{background:linear-gradient(90deg,var(--s-cy),#7df9ff)!important;box-shadow:0 0 12px var(--s-cy)}
+/* Botones e inputs */
+.btn-holo-giant,.v4-btn,.btn-hud-mini{font-family:'Orbitron',sans-serif!important;text-transform:none;letter-spacing:normal;color:#001418!important;background:linear-gradient(135deg,var(--s-cy),#18b6d6)!important;border:0!important;border-radius:10px!important;box-shadow:0 0 18px rgba(0,229,255,.45);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:filter .2s,transform .15s}
+.btn-holo-giant:hover,.v4-btn:hover,.btn-hud-mini:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.btn-holo-giant:active,.v4-btn:active{transform:scale(.97)}
+.secondary,.ghost{background:transparent!important;color:var(--s-cy)!important;border:1px solid var(--s-cy)!important;box-shadow:none!important}
+.holo-input,.v4-in,input,textarea,select{background:rgba(0,16,26,.7)!important;color:#d8faff!important;border:1px solid var(--s-line)!important;border-radius:10px!important;outline:none}
+.holo-input:focus,.v4-in:focus,input:focus,textarea:focus{border-color:var(--s-cy)!important;box-shadow:0 0 14px rgba(0,229,255,.45)}
+.holo-output{background:rgba(0,12,20,.6)!important;border:1px dashed var(--s-line)!important;border-radius:10px;color:#bff6ff!important}
+/* Dock inferior de ventanas */
+.vent-tabs{background:rgba(2,10,18,.78)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--s-cy)!important;box-shadow:0 -10px 40px -14px var(--s-cy)}
+.vent-tab{font-family:'Orbitron',sans-serif!important;font-size:14px;text-transform:none;letter-spacing:normal;color:rgba(190,240,255,.55)!important;background:transparent!important;border:0!important;transition:color .2s,text-shadow .2s}
+.vent-tab.active{color:var(--s-cy)!important;text-shadow:0 0 12px var(--s-cy);box-shadow:inset 0 -3px 0 var(--s-cy)}
+/* Ventana 4: mismo estilo (adiós negro/oro) */
+body.v4-on{--gold:var(--s-cy);--g:var(--s-cy)}
+body.v4-on .vent-tabs{border-top-color:var(--s-cy)!important;background:rgba(2,10,18,.78)!important}
+/* Scroll y selección */
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--s-cy);border-radius:9px}::selection{background:var(--s-cy);color:#000}
+@media (prefers-reduced-motion:reduce){body::after,.reactor-stage::after{animation:none}}
+body.lite-mode::after,body.lite-mode .hud-panel,body.lite-mode .holo-card,body.lite-mode .v4-card{animation:none!important;backdrop-filter:none!important}
+/* Corrección: barra de comando sin recortes */
+.gemini-query-bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:6px;max-width:100%;box-sizing:border-box}
+.gemini-query-bar>*{min-width:0;max-width:100%}
+.gemini-query-bar .btn-holo-giant,.gemini-query-bar .btn-hud-mini,.gemini-query-bar button{clip-path:none!important;padding-left:12px!important;padding-right:12px!important;white-space:nowrap}
+.btn-holo-giant,.v4-btn,.btn-hud-mini{clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);overflow:hidden}
+/* Diagnóstico del mic: encima de los avisos y con fondo sólido */
+#jv-diag{z-index:2147483000!important}
+#jv-diag.open{background:rgba(2,8,14,.97)!important;backdrop-filter:blur(10px)}
+body:has(#jv-diag.open) .toast,body:has(#jv-diag.open) #v4-toasts{display:none!important}
+/* ===== Pantalla limpia (Ventana 1) ===== */
+body.hud-clean.has-keys .gemini-keys-bar,body.hud-clean .neon-bar-head,body.hud-clean .neon-bar-head+*,body.hud-clean #lv-reto,body.hud-clean #lv-next,body.hud-clean #btn-install-giant{display:none!important}
+body.hud-clean #lv-resumen{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ===== Dock con íconos ===== */
+.vent-tab{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px!important}
+.vent-tab .ic{width:24px;height:24px;display:block;filter:drop-shadow(0 0 4px currentColor)}
+.vent-tab .ic svg{width:100%;height:100%}
+.vent-tab .lb{font-size:14px;letter-spacing:normal}
+.vent-tab.active .ic{transform:translateY(-1px) scale(1.12)}
+/* Botones nuevos con el mismo estilo que CLIENTES, en 2 columnas */
+#lv-btnrow{flex-wrap:wrap!important;gap:6px!important}
+#lv-btnrow>button{flex:1 1 44%!important;width:auto!important;margin:0!important}
+#cb-btn,#cl-more{padding:10px;border:1px solid var(--cyan-dim,#0a6f7d);border-radius:10px;background:var(--bg-panel,rgba(6,22,34,.6));color:var(--cyan-bright,#4df3ff);font:700 clamp(11px,3vw,13px) inherit;letter-spacing:normal;cursor:pointer;clip-path:none}
+#cb-btn.hot{border-color:#ffb347;color:#ffd9a0;background:rgba(255,179,71,.1)}
+body.hud-clean .neon-bars-grid{display:none!important}
+/* Sin desborde horizontal en la Ventana 1 */
+.hud-hero-viewport,.hud-top-stack,.hud-top-stack>*,.hud-matrix{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+.hud-matrix{overflow-x:clip}
+/* Bloqueo */
+html.lk-pre body>*:not(#lk-screen){visibility:hidden!important}
+#lk-screen{position:fixed;inset:0;z-index:2147483600;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 20%,#06324a,#01060b 70%);color:#d8faff;font-family:'Rajdhani',sans-serif;padding:24px;box-sizing:border-box}
+#lk-screen.on{display:flex}
+#lk-screen h2{font:800 20px Orbitron,sans-serif;letter-spacing:normal;color:#00e5ff;text-shadow:0 0 14px #00e5ff;margin:0}
+#lk-dots{display:flex;gap:14px;height:16px}#lk-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #00e5ff}#lk-dots i.f{background:#00e5ff;box-shadow:0 0 12px #00e5ff}
+#lk-pad{display:grid;grid-template-columns:repeat(3,74px);gap:12px}
+#lk-pad button{height:64px;border-radius:50%;border:1px solid rgba(0,229,255,.45);background:rgba(0,40,60,.55);color:#d8faff;font:700 24px Orbitron,sans-serif;touch-action:manipulation}
+#lk-pad button:active{background:#00e5ff;color:#001418}
+#lk-pad button:disabled{opacity:.35}
+#lk-msg{min-height:22px;text-align:center;font-size:14px;color:#ffb347}
+#lk-screen.shake #lk-dots{animation:lk-sh .35s}
+@keyframes lk-sh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#sg-back .row,#cb-back .row,#lk-set .row,#rp-back .row{flex-wrap:wrap}
+#sg-back .row>.b,#cb-back .row>.b,#lk-set .row>.b,#rp-back .row>.b{flex:1 1 44%}
+/* 5 llaves: 3 arriba; 2 + GUARDAR abajo */
+.gemini-keys-bar{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.gemini-keys-bar .gemini-key-input{grid-column:span 2}
+.gemini-keys-bar .btn-save-keys{grid-column:span 2}
+.gemini-keys-bar .gemini-conn-status{grid-column:1/-1}

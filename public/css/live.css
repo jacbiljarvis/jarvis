@@ -1,0 +1,18 @@
+/* Estilos de la pantalla principal con datos reales */
+/* datos reales: se ocultan los paneles inventados (CPU, temperatura, tokens, radar) */
+#panel-radar, #panel-sistema, #panel-tokens, #bar-card-tokens { display: none !important; }
+.live-panel .panel-value { font-size: clamp(11px, 3.2vw, 16px); }
+.live-panel .panel-sub { font-size: clamp(8px, 2.1vw, 10px); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.live-panel .panel-tag { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-panel .panel-sub { white-space: normal; line-height: 1.25; overflow-wrap: anywhere; }
+#lv-resumen { flex: 0 0 auto; height: auto; min-height: 0; margin: 6px 0; padding: 8px 12px; border: 1px solid var(--cyan-dim); border-radius: 10px; background: var(--bg-panel); color: var(--cyan-bright); font-size: clamp(11px, 3vw, 14px); line-height: 1.45; text-align: left; width: 100%; cursor: pointer; }
+#lv-resumen b { letter-spacing:normal; font-size: .85em; color: var(--text-muted); display: block; margin-bottom: 2px; }
+#lv-resumen .ok { color: #7dffa8; }
+#lv-bk { flex: 0 0 auto; display: none; margin: 6px 0; padding: 10px 12px; border: 1px solid #ffb347; border-radius: 10px; background: rgba(255,179,71,.1); color: #ffd9a0; font-size: 14px; text-align: center; cursor: pointer; width: 100%; }
+#lv-bk.show { display: block; }
+/* detalles visuales */
+.reactor-bottom-readout { flex-wrap: wrap; justify-content: center; row-gap: 2px; }
+.reactor-tap-hint { white-space: normal; text-align: center; min-width: 0; }
+#jv-fab { width: 40px; height: 40px; right: 6px; bottom: calc(env(safe-area-inset-bottom) + 215px); opacity: .85; }
+/* rendimiento: nada se anima si no se ve */
+body.app-hidden *, body.app-hidden *::before, body.app-hidden *::after { animation-play-state: paused !important; }

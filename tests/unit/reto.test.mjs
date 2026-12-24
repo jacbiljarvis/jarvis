@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../../public/js/reto10.js';
+const R = globalThis.JARVIS_RETO, ahora = new Date(2026, 11, 22, 20).getTime();
+const r = (...f) => ({ activo: true, done: Object.fromEntries(f.map((x) => [x, 1])) });
+test('reto: sin datos', () => { assert.equal(R.resumen(null, ahora).vacio, true); assert.equal(R.resumen({ start: '2026-12-01', done: {} }, ahora).vacio, true); });
+test('reto: racha con hoy', () => assert.equal(R.resumen(r('2026-12-22', '2026-12-21', '2026-12-20'), ahora).racha, 3));
+test('reto: racha sigue viva si hoy falta', () => assert.equal(R.resumen(r('2026-12-21', '2026-12-20'), ahora).racha, 2));
+test('reto: racha rota', () => assert.equal(R.resumen(r('2026-12-19'), ahora).racha, 0));
+test('reto: periodos', () => { const p = R.resumen(r('2026-12-22', '2026-12-17', '2026-12-02', '2026-11-30'), ahora).periodo; assert.deepEqual([p.dia.length, p.semana.length, p.mes.length], [1, 2, 3]); });
+test('reto: ignora fechas futuras', () => assert.equal(R.resumen(r('2026-12-30'), ahora).dias.length, 0));

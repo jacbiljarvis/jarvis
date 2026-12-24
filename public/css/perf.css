@@ -1,0 +1,6 @@
+/* Rendimiento al deslizar (Samsung A15 / gama media) */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body::after{display:none!important}
+html.is-scrolling .v4-btn::after,html.is-scrolling #jv-fab::after,html.is-scrolling .hud-vignette{animation-play-state:paused!important}
+#space-canvas,#v4-bg,.hud-grid-overlay,.hud-vignette{transform:translateZ(0)}
+html{scroll-behavior:auto!important}

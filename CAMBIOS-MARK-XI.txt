@@ -1,0 +1,15 @@
+# Vida rehecha (22-dic)
+- Vida con el mismo diseño de Dinero: registrar, hecha/cumplí, borrar con confirmación, hoy / 7 días / mes, historial.
+- Corregido: Perfil leía las tareas de un lugar equivocado; las herramientas de Vida salían ocultas; los hábitos cambiaban de día a las 6 p. m.; atrás no cerraba Academia.
+- Reto y Aprender: solo estilo unificado, falta rehacerlos.
+
+J.A.R.V.I.S. MARK XI
+- hud11.js incluido y cargado (diseño MARK VII, barras BAT/RED/VOZ)
+- Nuevo public/js/jarvis-brain.js (hora, día, clima de Matagalpa, chistes, música, recordatorios)
+- Llaves Gemini van directo a la bóveda Android Keystore
+- allowBackup=false
+- Corregido el periodo de búsqueda de notificaciones (JarvisPhonePlugin)
+- Huella cifrada con Keystore; recordatorios con alarma de Android
+- v12-v15 pasan a public/js/funciones/
+- Sin permisos de todos los archivos ni sensores
+- Eliminados: dist, dev-dist, relleno, cachés y textos viejos

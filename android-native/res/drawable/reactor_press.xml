@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capa táctil del núcleo: invisible en reposo; al pulsar, el núcleo brilla más fuerte (efecto de encendido). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:width="100dp" android:height="100dp" android:gravity="center">
+                <shape android:shape="oval"><solid android:color="#3300E5FF" /></shape>
+            </item>
+            <item>
+                <inset android:insetLeft="4%" android:insetTop="4%" android:insetRight="4%" android:insetBottom="4%">
+                    <shape android:shape="oval"><solid android:color="#7000E5FF" /></shape>
+                </inset>
+            </item>
+            <item>
+                <inset android:insetLeft="7.5%" android:insetTop="7.5%" android:insetRight="7.5%" android:insetBottom="7.5%">
+                    <shape android:shape="oval">
+                        <gradient android:type="radial" android:gradientRadius="50%" android:startColor="#FFFFFFFF" android:endColor="#A6F7FF" />
+                    </shape>
+                </inset>
+            </item>
+            <item android:drawable="@drawable/reactor_triangle_press" />
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <size android:width="100dp" android:height="100dp" />
+            <solid android:color="#00000000" />
+        </shape>
+    </item>
+</selector>

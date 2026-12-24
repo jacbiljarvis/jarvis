@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una bobina arriba al centro del anillo gris (halo + punto brillante #00E5FF). reactor_coils.xml la gira 10 veces. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <inset android:insetLeft="44.5%" android:insetRight="44.5%" android:insetTop="0.5%" android:insetBottom="88.5%">
+            <shape android:shape="oval"><solid android:color="#4000E5FF" /></shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetLeft="46.5%" android:insetRight="46.5%" android:insetTop="2.5%" android:insetBottom="90.5%">
+            <shape android:shape="oval"><solid android:color="#00E5FF" /></shape>
+        </inset>
+    </item>
+</layer-list>

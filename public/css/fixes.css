@@ -1,0 +1,26 @@
+/* Correcciones de diseño (diagnóstico dic-2026): legibilidad, botón flotante, resumen y movimiento reducido */
+
+/* 1. Texto mínimo legible (antes 7–10 px) */
+.btn-save-keys, .btn-ask-gemini, .btn-ask-gemini.btn-mic,
+.btn-holo-giant, .btn-holo-giant.small, .btn-holo-giant.secondary.small, a.btn-holo-giant.small,
+.holo-card-num, .holo-sub-title, .holo-list-sub, .cal-day-text, .v4-d,
+.gemini-conn-status, .gw-status, .panel-sub, .plan-table td { font-size: 14px; }
+.btn-holo-giant, .btn-holo-giant.secondary { font-size: 14px; }
+.tag-pill, .gw-pill, .reactor-stat-pill, .reactor-tap-hint,
+.btn-giant .sub, .plan-table th { font-size: 14px; }
+/* Zonas apretadas (cabecera y paneles de la ventana 1): subidas con cuidado para no empujar el contenido */
+.btn-hud-mini { font-size: 14px; padding-left: 8px; padding-right: 8px; }
+.panel-tag { font-size: 14px; }
+.vent-pane .lb { font-size: 14px !important; }
+
+/* 2. Botón flotante de voz: pegado al dock, más pequeño; ya no tapa la hora ni los botones */
+#jv-fab { width: 38px; height: 38px; right: 6px; bottom: calc(env(safe-area-inset-bottom) + 78px); opacity: .75; }
+#jv-fab::after { inset: -4px; }
+
+/* 3. Resumen «MI DÍA»: ya no se corta la última línea */
+body.hud-clean #lv-resumen { -webkit-line-clamp: 4; }
+
+/* 4. Movimiento reducido: respeta el ajuste del sistema */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

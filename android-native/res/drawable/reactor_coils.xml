@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 10 bobinas, una cada 36° -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/reactor_coil" />
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="36" android:toDegrees="36" android:pivotX="50%" android:pivotY="50%" /></item>
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="72" android:toDegrees="72" android:pivotX="50%" android:pivotY="50%" /></item>
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="108" android:toDegrees="108" android:pivotX="50%" android:pivotY="50%" /></item>
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="144" android:toDegrees="144" android:pivotX="50%" android:pivotY="50%" /></item>
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="180" android:toDegrees="180" android:pivotX="50%" android:pivotY="50%" /></item>
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="216" android:toDegrees="216" android:pivotX="50%" android:pivotY="50%" /></item>
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="252" android:toDegrees="252" android:pivotX="50%" android:pivotY="50%" /></item>
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="288" android:toDegrees="288" android:pivotX="50%" android:pivotY="50%" /></item>
+    <item><rotate android:drawable="@drawable/reactor_coil" android:fromDegrees="324" android:toDegrees="324" android:pivotX="50%" android:pivotY="50%" /></item>
+</layer-list>

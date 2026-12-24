@@ -1,0 +1,103 @@
+/* ==========================================================================
+   J.A.R.V.I.S. · CAPA DE DISEÑO PROFESIONAL + RENDIMIENTO
+   Va al final de todo. Una sola escala de tamaños, tarjetas sólidas, sin brillos pesados.
+   ========================================================================== */
+:root{
+  --p-bg:#02060b; --p-card:#06121c; --p-card2:#081a27; --p-line:rgba(0,229,255,.20); --p-line2:rgba(0,229,255,.42);
+  --p-cy:#00e5ff; --p-cy2:#7df3ff; --p-tx:#e6f7fb; --p-mu:#8db6c2; --p-ok:#35e08a; --p-warn:#ffb020; --p-bad:#ff5a4d;
+  --p-r:14px; --p-dock:68px;
+}
+
+/* ---------- 1. SCROLL: un solo contenedor, sin efectos que lo traben ---------- */
+html{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch;background:var(--p-bg)}
+body{overflow:visible!important;min-height:100dvh;touch-action:pan-y;overscroll-behavior-y:none;
+  background:var(--p-bg)!important;background-image:none!important;background-attachment:scroll!important;
+  font-family:'Rajdhani',system-ui,sans-serif;color:var(--p-tx);-webkit-font-smoothing:antialiased}
+html:has(body.jv-open),html:has(body.sl-on),html:has(body.tl-on),html:has(body.ag-on){overflow:hidden}
+body::before,body::after{display:none!important;animation:none!important}   /* capa con máscara + barrido: costosas */
+.hud-grid-overlay{-webkit-mask-image:none!important;mask-image:none!important;opacity:.5}
+.hud-vignette{box-shadow:inset 0 0 60px rgba(0,150,200,.10)!important;transition:none!important}
+.vent-pane.vent-enter{animation:none!important}
+*{text-shadow:none!important}
+*,*::before,*::after{filter:none!important}
+.holo-card,.v4-card,.hud-panel{content-visibility:auto;contain-intrinsic-size:auto 240px}
+.v4-btn::after{display:none!important}
+.btn-holo-giant,.v4-btn,.btn-hud-mini{clip-path:none!important}
+#v4-bg{opacity:.55}   /* el shader queda de fondo suave */
+
+/* ---------- 2. ESTRUCTURA: contenido nunca queda bajo la barra inferior ---------- */
+.hud-shell{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(var(--p-dock) + env(safe-area-inset-bottom,0px) + 28px)!important;max-width:640px;margin:0 auto;position:relative;z-index:2}
+.vent-pane{gap:14px!important}
+.hud-hero-viewport{height:auto!important;min-height:0!important}
+
+/* ---------- 3. BARRA INFERIOR ---------- */
+.vent-tabs{position:fixed!important;left:0;right:0;bottom:0;z-index:60!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;
+  padding:0 0 env(safe-area-inset-bottom,0px)!important;background:#030c14!important;border-top:1px solid var(--p-line2)!important;box-shadow:none!important}
+body.v4-on .vent-tabs{background:#030c14!important;border-top-color:var(--p-line2)!important}
+.vent-tab,body.v4-on .vent-tab{position:relative;min-height:var(--p-dock)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:var(--p-mu)!important;font:700 10.5px Orbitron,sans-serif!important;letter-spacing:normal;text-transform:none;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px!important}
+.vent-tab .ic{width:24px;height:24px;filter:none!important;transform:none!important}
+.vent-tab .lb{font:700 10.5px Orbitron,sans-serif!important;letter-spacing:normal}
+.vent-tab small{display:none}
+.vent-tab.active,body.v4-on .vent-tab.active{color:var(--p-cy)!important;background:rgba(0,229,255,.07)!important;box-shadow:none!important}
+.vent-tab.active::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--p-cy)}
+
+/* ---------- 4. ENCABEZADO VENTANA 1 ---------- */
+.hud-header{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 12px!important;background:none!important;border:0!important;border-bottom:1px solid var(--p-line)!important;box-shadow:none!important}
+.brand-block{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-title{font:800 17px Orbitron,sans-serif;letter-spacing:normal;color:var(--p-cy)}
+.header-actions{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.btn-hud-mini,.btn-hud-mini.btn-currency-top,.btn-install-top{min-height:36px;padding:0 12px!important;border-radius:10px!important;font:700 11px Orbitron,sans-serif!important;letter-spacing:normal;
+  color:var(--p-cy)!important;background:var(--p-card2)!important;border:1px solid var(--p-line2)!important;box-shadow:none!important;transform:none!important}
+.btn-hud-mini:active{background:rgba(0,229,255,.16)!important}
+
+/* ---------- 5. TARJETAS ---------- */
+.holo-card,.v4-card,.hud-panel,.gemini-keys-bar,.live-panel{background:var(--p-card)!important;border:1px solid var(--p-line)!important;border-radius:var(--p-r)!important;box-shadow:none!important}
+.v4-card{padding:18px!important;gap:14px!important}
+.v4-card h3,.holo-card-title,.panel-title{font:800 13px Orbitron,sans-serif!important;letter-spacing:normal;color:var(--p-cy)!important;text-transform:none}
+.panel-sub,.v4-mu,.holo-sub-title{color:var(--p-mu)!important}
+.v4-p{font:600 17px/1.4 Rajdhani,sans-serif!important;color:var(--p-tx)}
+.v4-mu{font:600 15px/1.35 Rajdhani,sans-serif!important}
+.v4-grid{grid-template-columns:1fr!important;gap:14px!important}
+
+/* ---------- 6. TÍTULOS ---------- */
+.v4-head{font:800 clamp(20px,6vw,26px)/1.15 Orbitron,sans-serif!important;letter-spacing:normal;text-transform:none;color:var(--p-tx)!important;background:none!important;-webkit-text-fill-color:var(--p-tx)!important;padding:10px 2px 2px!important;border-left:3px solid var(--p-cy);padding-left:12px!important}
+#vent-4 h2{font:800 13px Orbitron,sans-serif!important;letter-spacing:normal;color:var(--p-cy);text-transform:none;padding:6px 2px 0}
+.v4-big{font:900 clamp(40px,13vw,60px)/1 Orbitron,sans-serif!important;color:var(--p-tx)!important;background:none!important;-webkit-text-fill-color:var(--p-tx)!important;text-align:center;letter-spacing:normal}
+
+/* ---------- 7. BOTONES ---------- */
+.v4-btn,.btn-holo-giant,.btn-holo-giant.small{min-height:52px!important;border-radius:12px!important;font:800 14px Orbitron,sans-serif!important;letter-spacing:normal;text-transform:none;
+  color:#00181d!important;background:var(--p-cy)!important;border:0!important;box-shadow:none!important;transform:none!important}
+.v4-btn:active,.btn-holo-giant:active{background:var(--p-cy2)!important}
+.v4-btn.ghost,.btn-holo-giant.secondary{color:var(--p-cy)!important;background:transparent!important;border:1px solid var(--p-line2)!important;min-height:48px!important}
+.v4-btn.hot{background:var(--p-bad)!important;color:#fff!important}
+.v4-btn.on{outline:2px solid var(--p-cy2);outline-offset:2px}
+.v4-row{gap:10px!important}
+
+/* ---------- 8. CAMPOS Y LISTAS ---------- */
+input,textarea,select,.v4-in,.gemini-key-input{font:600 16px Rajdhani,sans-serif!important;color:var(--p-tx)!important;background:#020a11!important;border:1px solid var(--p-line)!important;border-radius:12px!important;min-height:48px;padding:0 14px!important;box-shadow:none!important;user-select:text;-webkit-user-select:text}
+textarea{padding:12px 14px!important}
+input:focus,textarea:focus,select:focus{border-color:var(--p-cy)!important;outline:none}
+::placeholder{color:#5f8794!important}
+.gemini-keys-bar{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;padding:12px!important}
+.gemini-keys-bar .gemini-key-input{min-width:0}
+.v4-li{border:1px solid var(--p-line)!important;background:var(--p-card2)!important;border-radius:12px!important;padding:12px 14px!important;font:600 16px Rajdhani,sans-serif!important}
+.v4-li button{border-radius:10px!important;border:1px solid var(--p-line2)!important;background:transparent!important}
+.v4-list{max-height:none!important;overflow:visible!important}
+.v4-d{border-radius:8px;border:1px solid var(--p-line);color:var(--p-mu)}
+.v4-d.ok{background:var(--p-cy)!important;color:#00181d!important;border-color:var(--p-cy)!important}
+.v4-d.now{border:2px solid var(--p-cy2)!important;color:var(--p-cy2)!important;box-shadow:none!important}
+.v4-d.miss{color:var(--p-bad)!important;border-color:rgba(255,90,77,.5)!important}
+.gemini-conn-status,.gw-status{font:700 13px Rajdhani,sans-serif!important;letter-spacing:normal}
+
+/* ---------- 9. BOTÓN DE MICRÓFONO: grande, siempre tocable, sobre la barra ---------- */
+#jv-fab{width:56px!important;height:56px!important;right:14px!important;bottom:calc(var(--p-dock) + env(safe-area-inset-bottom,0px) + 14px)!important;z-index:80!important;opacity:1!important;
+  background:var(--p-cy)!important;border:0!important;box-shadow:0 4px 14px rgba(0,0,0,.55)!important;touch-action:manipulation;pointer-events:auto!important}
+#jv-fab::after{display:none!important}
+#jv-fab svg{width:26px!important;height:26px!important;color:#00181d!important}
+#jv-fab.away{opacity:.55!important;pointer-events:auto!important}
+#jv-fab:active{background:var(--p-cy2)!important}
+
+/* ---------- 10. PANTALLAS PEQUEÑAS ---------- */
+@media (max-width:360px){.hud-shell{padding-left:10px!important;padding-right:10px!important}.gemini-keys-bar{grid-template-columns:repeat(2,1fr)!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

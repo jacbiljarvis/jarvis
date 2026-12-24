@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reactor ARC: círculos concéntricos. Todo va en % del lado, así escala con el widget. Fondo transparente. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 1. anillo exterior gris oscuro metálico (también fija el tamaño de referencia y la proporción 1:1) -->
+    <item android:width="220dp" android:height="220dp" android:gravity="center">
+        <shape android:shape="oval">
+            <gradient android:type="linear" android:angle="270" android:startColor="#6B747E" android:endColor="#1B2025" />
+        </shape>
+    </item>
+    <item>
+        <inset android:insetLeft="1.5%" android:insetTop="1.5%" android:insetRight="1.5%" android:insetBottom="1.5%">
+            <shape android:shape="oval"><gradient android:type="linear" android:angle="90" android:startColor="#3C444C" android:endColor="#12161A" /></shape>
+        </inset>
+    </item>
+    <!-- 2. pista oscura donde van las bobinas -->
+    <item>
+        <inset android:insetLeft="12%" android:insetTop="12%" android:insetRight="12%" android:insetBottom="12%">
+            <shape android:shape="oval"><solid android:color="#060A0E" /></shape>
+        </inset>
+    </item>
+    <!-- 3. las 10 bobinas celestes #00E5FF -->
+    <item android:drawable="@drawable/reactor_coils" />
+    <!-- 4. anillo interior neón con glow (halos de menos a más opacos y luego el anillo sólido) -->
+    <item>
+        <inset android:insetLeft="13%" android:insetTop="13%" android:insetRight="13%" android:insetBottom="13%">
+            <shape android:shape="oval"><solid android:color="#1A00E5FF" /></shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetLeft="15.5%" android:insetTop="15.5%" android:insetRight="15.5%" android:insetBottom="15.5%">
+            <shape android:shape="oval"><solid android:color="#3300E5FF" /></shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetLeft="18%" android:insetTop="18%" android:insetRight="18%" android:insetBottom="18%">
+            <shape android:shape="oval"><solid android:color="#6600E5FF" /></shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetLeft="20%" android:insetTop="20%" android:insetRight="20%" android:insetBottom="20%">
+            <shape android:shape="oval"><solid android:color="#00E5FF" /></shape>
+        </inset>
+    </item>
+    <!-- 5. interior del anillo con brillo en el borde -->
+    <item>
+        <inset android:insetLeft="24.5%" android:insetTop="24.5%" android:insetRight="24.5%" android:insetBottom="24.5%">
+            <shape android:shape="oval"><gradient android:type="radial" android:gradientRadius="50%" android:startColor="#04222B" android:endColor="#0E7C90" /></shape>
+        </inset>
+    </item>
+    <!-- 6. núcleo: halo y círculo central que brilla -->
+    <item>
+        <inset android:insetLeft="29.5%" android:insetTop="29.5%" android:insetRight="29.5%" android:insetBottom="29.5%">
+            <shape android:shape="oval"><solid android:color="#2800E5FF" /></shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetLeft="31.5%" android:insetTop="31.5%" android:insetRight="31.5%" android:insetBottom="31.5%">
+            <shape android:shape="oval"><solid android:color="#5500E5FF" /></shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetLeft="33.5%" android:insetTop="33.5%" android:insetRight="33.5%" android:insetBottom="33.5%">
+            <shape android:shape="oval"><gradient android:type="radial" android:gradientRadius="50%" android:startColor="#B8F8FF" android:endColor="#00D2EC" /></shape>
+        </inset>
+    </item>
+    <!-- 7. triángulo central -->
+    <item>
+        <inset android:drawable="@drawable/reactor_triangle" android:insetLeft="40%" android:insetTop="40%" android:insetRight="40%" android:insetBottom="40%" />
+    </item>
+</layer-list>

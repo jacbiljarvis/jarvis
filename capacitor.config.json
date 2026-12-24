@@ -1,0 +1,9 @@
+{
+  "appId": "com.jarvis.hud",
+  "appName": "J.A.R.V.I.S.",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_icon", "iconColor": "#46D9FF" }
+  }
+}

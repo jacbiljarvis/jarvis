@@ -1,0 +1,31 @@
+import os, sys, subprocess, time, atexit, json
+from playwright.sync_api import sync_playwright
+ROOT=os.path.join(os.path.dirname(__file__),'..','..')
+srv=subprocess.Popen([sys.executable,'-m','http.server','4177','-d',os.path.join(ROOT,'dist')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); atexit.register(srv.kill); time.sleep(1)
+R=[]
+def ck(n,ok,d=''): R.append(bool(ok)); print(('PASS ' if ok else 'FAIL ')+n+('' if ok else ' -> '+str(d)[:300]))
+with sync_playwright() as p:
+    c=p.chromium.launch(args=['--no-sandbox']).new_context(); pg=c.new_page(); errs=[]; sent=[]; urls=[]
+    pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('dialog',lambda d:d.dismiss())
+    c.route('**/generativelanguage.googleapis.com/**',lambda r:(sent.append(r.request.post_data or ''),r.fulfill(status=200,body='{}')))
+    c.route('**/api.open-meteo.com/**',lambda r:(urls.append(r.request.url),r.fulfill(status=200,body='{"current":{"temperature_2m":30}}')))
+    pg.goto('http://localhost:4177/'); pg.evaluate("localStorage.setItem('jarvis_diario',JSON.stringify([{f:'2026-12-22',t:'mi clave es vieja99'}]));localStorage.setItem('jarvis_rutinas',JSON.stringify(['vieja']))"); pg.reload(); pg.wait_for_timeout(2500)
+    E=pg.evaluate; E("JARVIS_COFRE.crear('482915')"); say=lambda t:E("t=>(JARVIS_CEREBRO.command(t)||{}).say||''",t); D=lambda:E("JSON.stringify(JARVIS_COFRE.diario())+(localStorage.getItem('jarvis_diario')||'')")
+    ck('clave vieja borrada','vieja99' not in D(),D())
+    for t in ['mi día mi clave es abc123','mi contraseña es gato','diario mi PIN es 4321','mi tarjeta es 4111 1111 1111 1111']: ck('bloquea: '+t,'no lo guardo' in say(t))
+    ck('nada secreto en el diario', not any(x in D() for x in ['abc123','gato','4321','4111']),D())
+    E("fetch('https://generativelanguage.googleapis.com/x:generateContent',{method:'POST',body:JSON.stringify({contents:[{parts:[{text:'hola. mi clave es abc123. adiós'}]}]})})")
+    pg.wait_for_timeout(300); ck('clave no sale hacia la IA', sent and 'abc123' not in ''.join(sent), sent)
+    ck('1 billón rechazado', E("JARVIS_GASTOS.add({id:'a',t:1,usd:1e12})")==False)
+    ck('cero y negativo rechazados', E("[0,-5].every(u=>!JARVIS_GASTOS.add({id:'b',t:1,usd:u}))"))
+    say('mi ingreso mensual es quince mil'); ck('quince mil', E("localStorage.getItem('jarvis_ingreso')")=='15000')
+    ck('más de 10x sin confirmar no entra', E("JARVIS_GASTOS.add({id:'c',t:Date.now(),usd:5000})")==False)
+    ck('gasto normal entra', E("JARVIS_GASTOS.add({id:'d',t:Date.now(),usd:5})")==True)
+    ck('mi día sin dos puntos', 'Guardado' in say('mi día hoy hice una venta') and 'una venta' in D(), D())
+    ck('mi día fue', 'Guardado' in say('mi día fue tranquilo'))
+    for q in ['qué hice ayer','qué hice hoy','qué hice esta semana']: ck(q, say(q).startswith('Señor'))
+    E("JARVIS_V9.rutinas()"); ck('rutina antigua eliminada', E("JARVIS_V9.rutinas().length")==0)
+    E("JARVIS_TOTAL.clima()"); pg.wait_for_timeout(500); ck('clima Matagalpa', any('12.938' in u and '-85.92' in u for u in urls) and not any('12.1364' in u for u in urls), urls)
+    ck('report cargado', E("!!window.JARVIS_REPORT_CORE && !!window.JARVIS_REPORT"))
+    ck('sin errores', not errs, errs)
+print(sum(R),'de',len(R)); sys.exit(0 if all(R) else 1)

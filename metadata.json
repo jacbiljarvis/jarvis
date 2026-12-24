@@ -1,0 +1,6 @@
+{
+  "name": "J.A.R.V.I.S. HUD",
+  "description": "HUD táctico Iron Man J.A.R.V.I.S. para celular en un solo index.html con Reactor ARC 3D cyan, telemetría en vivo e instalación PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

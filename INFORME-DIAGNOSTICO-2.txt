@@ -1,0 +1,38 @@
+J.A.R.V.I.S. - INFORME DIAGNOSTICO 2 (21/12/2026)
+
+IMPORTANTE: el zip no trae su proyecto completo. Varios archivos eran de "relleno" (vacios).
+Ahora algunos tienen una version BASICA nueva, que solo se usa si usted no tiene el original.
+Nada se probo en un telefono ni se compilo el APK.
+
+FALLAS (antes de este arreglo)
+ 1. CRITICO  Microfono. relleno/android-native/JarvisListenerService.java estaba vacio. ARREGLADO.
+ 2. CRITICO  Widget reactor no escuchaba. Misma causa. ARREGLADO.
+ 3. CRITICO  Ventanas 2 y 3 no abrian: ningun archivo cambiaba de pestana. ARREGLADO.
+ 4. CRITICO  Agenda vacia (relleno/public/js/agenda.js). ARREGLADA en version basica.
+ 5. CRITICO  Avisos de agenda con la app cerrada (JarvisReminderReceiver/BootReceiver vacios). ARREGLADO.
+ 6. MEDIO    "pon un timer" abria YouTube (public/js/core.js). ARREGLADO (suena con la app abierta).
+ 7. MEDIO    Contenido de la Ventana 2: falta el original. PENDIENTE (la app lo avisa).
+ 8. MEDIO    Ventana 3: reto de hoy, avisos de Mi dia, horario y detector de excusas: faltan originales. PENDIENTE.
+ 9. MEDIO    Widget de resumen, telefono/mensajes, notificaciones: archivos de relleno. PENDIENTE.
+10. LEVE     Diseno (.css) y voz Gemini: faltan originales. PENDIENTE.
+
+LIMITES DE ANDROID
+ - El microfono continuo es para pantalla encendida. Android puede hacer un pitido al reiniciar la escucha.
+ - WiFi/Bluetooth: solo se puede abrir el panel.
+ - Si los avisos no llegan: active Notificaciones y "Alarmas y recordatorios" en Ajustes > Apps > JARVIS.
+
+ESTADO
+ Al 100% confirmado en telefono: nada todavia.
+ Arreglado, falta probar: microfono, reactor, pestanas, agenda, avisos, timer.
+ Funcionaba en la simulacion anterior: personalidades, documentos, vision, comandos, alarmas,
+ estado, correo, gym, dictado, perfil, memoria, destrezas, ahorro de bateria.
+ A medias: explorador (requiere "Todos los archivos"), notificaciones, WiFi/Bluetooth, ventana 3.
+ No funciona: ventana 2 (contenido), widget de resumen, telefono/mensajes.
+
+QUE HACER
+ 1. Si tiene su proyecto completo, copie este zip ENCIMA y suba todo a GitHub (incluida .github).
+ 2. En Actions, mire si compila. Si sale error rojo, mandeme la captura.
+ 3. El APK saldra como "jarvis-apk-INCOMPLETO" mientras falten originales.
+
+VERIFICACION: en la computadora pasaron vite build, cap add android, apply-android, cap sync y check-android.
+NO se pudo ejecutar Gradle (compilar el Java) ni GitHub Actions desde aqui.

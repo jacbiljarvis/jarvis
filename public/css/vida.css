@@ -1,0 +1,9 @@
+#vida-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.vd-card{padding:14px}.vd-card h3{margin:0 0 10px;font:600 14px Orbitron,sans-serif;letter-spacing:normal;color:#7df9ff}
+.vd-row{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap;align-items:center}
+.vd-card input,.vd-card select,.vd-card textarea{flex:1;min-width:70px;background:rgba(0,20,30,.6);color:#e8fbff;border:1px solid rgba(125,249,255,.35);border-radius:8px;padding:8px;font:500 14px Rajdhani,sans-serif}
+.vd-card button{background:rgba(125,249,255,.12);color:#7df9ff;border:1px solid rgba(125,249,255,.5);border-radius:8px;padding:8px 12px;font:600 13px Rajdhani,sans-serif;cursor:pointer}
+.vd-out{margin-top:8px;font:600 16px Rajdhani,sans-serif;color:#fff;word-break:break-word}
+.vd-li{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(125,249,255,.12)}
+.vd-li span{flex:1}.vd-li .d{text-decoration:line-through;opacity:.5}.vd-li button{padding:2px 8px}
+.vd-big{font:700 28px Orbitron,sans-serif;text-align:center;color:#7df9ff}

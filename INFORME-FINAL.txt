@@ -1,0 +1,32 @@
+J.A.R.V.I.S. FINAL ARREGLADO - INFORME (21/12/2026)
+
+COMO SE PROBO: en un navegador de computadora, con telefono y Gemini simulados,
+armando la web solo con lo que trae este zip. NO se probo en un telefono ni se compilo
+el APK. Por eso ninguna funcion se puede dar como 100% confirmada.
+
+FUNCIONA EN LA SIMULACION (falta confirmar en el telefono)
+ Personalidades, Documentos (PDF y Word), Vision (boton Vision), Comandos, Alarmas,
+ Estado, Correo, Gym, Dictado, Perfil, Memoria, Destrezas, Ahorro de bateria
+
+A MEDIAS
+ Explorador      necesita que usted active "Todos los archivos"
+ Notificaciones  abre la app, no el mensaje exacto
+ WiFi/Bluetooth  Android solo deja abrir el panel
+ Personalidades  con este zip usa la voz del telefono, no la de Gemini
+ Pantalla        sin diseno: faltan sus archivos .css
+ "pon un timer"  lo toma como musica en YouTube
+
+NO FUNCIONA SOLO CON ESTE ZIP
+ Microfono continuo  falta JarvisListenerService.java
+ Widget reactor      abre la app y manda la senal, pero no escucha (mismo archivo)
+ Widget de resumen, agenda, telefono/mensajes, ventanas 2 y 3: faltan originales
+ Para hablarle mientras tanto: boton "Dictado sin internet" (Herramientas)
+
+COMPILACION EN GITHUB ACTIONS: NO VERIFICADA.
+ Si paso: apply-android, check-android (proyecto simulado), el YAML se lee bien y
+ los .java no muestran errores de escritura (no se revisaron contra Android).
+
+AHORRO DE BATERIA: con 20% o menos y sin cargar, apaga las animaciones.
+
+ARCHIVOS ORIGINALES FALTANTES: ver la carpeta relleno/. Copie este zip encima de su
+proyecto completo; el relleno solo se usa si un archivo no existe.

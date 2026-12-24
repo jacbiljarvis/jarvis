@@ -1,0 +1,12 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import '../../public/js/gastos-resumen.js';
+const r = globalThis.JARVIS_RESUMEN, ahora = new Date(2026, 11, 22, 15).getTime();
+const g = (y, m, d, usd, k) => ({ id: d, t: new Date(y, m, d, 10).getTime(), usd, k });
+const L = [g(2026, 11, 22, 2, 'Comida'), g(2026, 11, 18, 3, 'Bus'), g(2026, 11, 2, 5, 'Comida'), g(2026, 10, 30, 9, 'Ropa')];
+test('sin gastos', () => { const x = r([], 36.5, ahora); assert.equal(x.total, 0); assert.equal(x.mes, 0); });
+test('hoy en córdobas', () => assert.equal(r(L, 36.5, ahora).hoy, 73));
+test('últimos 7 días', () => assert.equal(r(L, 36.5, ahora).semana, 182.5));
+test('mes calendario', () => assert.equal(r(L, 36.5, ahora).mes, 365));
+test('categorías ordenadas', () => assert.deepEqual(r(L, 10, ahora).categorias, [{ k: 'Comida', c: 70, n: 0 }, { k: 'Bus', c: 30, n: 0 }]));
+test('historial reciente primero e ignora inválidos', () => { const x = r([...L, { t: ahora, usd: NaN }], 1, ahora); assert.equal(x.total, 4); assert.equal(x.historial[0].k, 'Comida'); });
