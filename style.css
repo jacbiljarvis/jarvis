@@ -209,17 +209,21 @@ section,
 
 #reactor-trigger {
   position: relative;
-  width: min(74vw, 39dvh, 304px);
-  height: min(74vw, 39dvh, 304px);
+  width: min(76vw, 40dvh, 312px);
+  height: min(76vw, 40dvh, 312px);
   border-radius: 50%;
   border: 0;
   padding: 0;
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  cursor: pointer;
-  touch-action: manipulation;
+  cursor: grab;
+  touch-action: none;
   outline: none;
+}
+
+#reactor-trigger:active {
+  cursor: grabbing;
 }
 
 #reactor-trigger:focus-visible {
