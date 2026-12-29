@@ -77,15 +77,17 @@ async function escuchar(){
  catch(e){flujo?.getTracks().forEach(x=>x.stop());grab=null;setReactor("idle");sinPermiso();}finally{abriendo=false;}}
 $("hablar").onclick=escuchar;
 $("mini").onclick=()=>{ver("chat");escuchar();};
+if($("btn-mic-home"))$("btn-mic-home").onclick=()=>{ver("chat");escuchar();};
 // Energía y tareas
 function tareas(){const t=lista("tareas");$("tareas").textContent="";
  t.forEach((x,i)=>{if(x.f!==hoy()&&x.ok)return;const b=nuevo("button",(x.ok?"✅ ":"⬜ ")+x.t,$("tareas"));b.onclick=()=>{t[i].ok=!x.ok;t[i].f=hoy();poner("tareas",t);tareas();};});
  const n=leer("animo_"+hoy());$("nivel").textContent="Mi energía hoy: "+(n?n+" de 5":"sin marcar");
  document.querySelectorAll("[data-n]").forEach(b=>b.classList.toggle("is-active",b.dataset.n===String(n||"")));
- navigator.getBattery?.().then(b=>$("pila").textContent="Batería del teléfono: "+Math.round(b.level*100)+"%");}
+ navigator.getBattery?.().then(b=>{const pct=Math.round(b.level*100)+"%";$("pila").textContent="Batería del teléfono: "+pct;if($("pwr-val"))$("pwr-val").textContent=pct;});}
+window.jarvixRefreshEnergia=tareas;
 $("agregar").onclick=()=>{const v=$("tarea").value.trim();if(!v)return;poner("tareas",[...lista("tareas"),{t:v,f:hoy(),ok:false}]);$("tarea").value="";tareas();};
 document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{guardar("animo_"+hoy(),b.dataset.n);tareas();});
-document.querySelector('[data-v="energia"]').addEventListener("click",tareas);
+document.querySelector('[data-v="energia"]')?.addEventListener("click",tareas);
 tareas();
 // Imagen
 $("crear").onclick=async()=>{const p=$("pedido").value.trim();if(!p)return;$("crear").disabled=true;$("aimg").textContent="Creando...";$("obra").hidden=true;

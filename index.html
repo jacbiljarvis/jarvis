@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-  <meta name="theme-color" content="#02050c">
-  <meta name="description" content="JARVIX — Asistente personal minimalista con reactor interactivo, chat inteligente, módulos, energía y calendario.">
+  <meta name="theme-color" content="#010408">
+  <meta name="description" content="J.A.R.V.I.S. — Asistente personal sci-fi con reactor ARC Mark VII, escucha activa, módulos, calendario, energía y chat.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>JARVIX</title>
+  <title>J.A.R.V.I.S.</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Outfit:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@300;400;500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Fondo espacial cósmico con brillo azul suave (compartido en toda la app) -->
+  <!-- Fondo negro oscuro sci-fi con halo azul ultra sutil -->
   <div class="cosmos-bg" aria-hidden="true"></div>
 
   <!-- Pantalla de encendido minimalista -->
@@ -24,15 +24,15 @@
     <div class="carga-core">
       <div id="anim"><i></i></div>
     </div>
-    <p class="carga-brand">JARVIX</p>
-    <p class="carga-sub">Iniciando núcleo…</p>
+    <p class="carga-brand">J.A.R.V.I.S.</p>
+    <p class="carga-sub">Inicializando Mark VII…</p>
   </div>
 
   <!-- Bienvenida -->
   <section id="bienvenida" hidden>
     <div class="vista-inner">
       <p class="eyebrow">BIENVENIDO</p>
-      <h1 class="brand-wordmark brand-welcome">JARVIX</h1>
+      <h1 class="brand-wordmark brand-welcome">J.A.R.V.I.S.</h1>
       <p class="suave">¿Cómo desea que le llame?</p>
       <input id="nombre" maxlength="40" placeholder="Su nombre" autocomplete="given-name">
       <p class="suave mini-copy">Idioma: Español (Nicaragua)</p>
@@ -40,48 +40,130 @@
     </div>
   </section>
 
-  <!-- PANTALLA PRINCIPAL: 9:16, sin scroll, minimalista de lujo -->
+  <!-- PANTALLA PRINCIPAL: fiel a la referencia, 390x844 sin scroll -->
   <section id="inicio" hidden>
     <canvas id="reactor-canvas" aria-hidden="true"></canvas>
 
-    <header class="brand-header">
-      <h1 class="brand-wordmark">JARVIX</h1>
+    <!-- Marca de agua gigante y tenue detrás del reactor -->
+    <div class="jarvis-watermark" aria-hidden="true">JARVIS</div>
+
+    <!-- Header minimalista -->
+    <header class="hud-top">
+      <button id="btn-wave-top" class="top-orb-btn" type="button" aria-label="Alternar audio y escucha">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12v0M8 8v8M12 5v14M16 9v6M20 12v0"/>
+        </svg>
+      </button>
+
+      <div class="top-title-wrap">
+        <h1 class="jarvis-title">J. A. R. V. I. S.</h1>
+        <div class="title-rule" aria-hidden="true"><i></i></div>
+      </div>
+
+      <button class="top-orb-btn" type="button" data-go="ajustes" aria-label="Opciones y perfil">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
     </header>
 
+    <!-- Escenario gigante del reactor ARC -->
     <main class="reactor-stage">
-      <button id="reactor-trigger" type="button" aria-label="Reactor 3D JARVIX. Toque para empujar y activar explosión de energía, o arrastre para rotar en 3D."></button>
+      <button id="reactor-trigger" type="button" aria-label="Reactor ARC Mark VII. Toque para activar pulso."></button>
     </main>
 
-    <p id="saludo" class="greeting">A su servicio, Señor</p>
-    <button id="reactor-state" class="reactor-state" type="button" role="status" aria-live="polite" aria-label="Estado del reactor: En descanso. Toque para probar modo hablando.">
-      <span class="state-dot" aria-hidden="true"></span>
-      <span id="reactor-state-text">En descanso</span>
-    </button>
+    <!-- Bloque ARC REACTOR / MARK VII / PWR 100% -->
+    <div class="arc-caption">
+      <p class="arc-name">ARC REACTOR</p>
+      <div class="arc-divider" aria-hidden="true"><i></i></div>
+      <p class="arc-mark">MARK VII</p>
+      <button class="arc-pwr" type="button" data-v="energia" aria-label="Abrir panel de Energía">
+        <span class="pwr-line" aria-hidden="true"></span>
+        <span>PWR <strong id="pwr-val">100%</strong></span>
+        <span class="pwr-line" aria-hidden="true"></span>
+      </button>
+    </div>
 
-    <nav class="dock" aria-label="Navegación principal">
-      <button data-v="chat" class="dock-btn" type="button" aria-label="Chat">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span>CHAT</span>
+    <!-- Saludo conservado para compatibilidad con app.js -->
+    <p id="saludo" class="sr-only">A su servicio, Señor</p>
+
+    <!-- Barra Listening... con micrófono y onda -->
+    <div id="listen-bar" class="listen-bar" data-mode="listening">
+      <button id="btn-mic-home" class="listen-mic" type="button" aria-label="Hablar con J.A.R.V.I.S.">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/>
+          <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>
+        </svg>
       </button>
-      <button data-v="modulos" class="dock-btn" type="button" aria-label="Módulos">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
-        <span>MÓDULOS</span>
-      </button>
-      <button data-v="energia" class="dock-btn" type="button" aria-label="Energía">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5h6.5L10 22l9.5-11.5H13z"/></svg>
-        <span>ENERGÍA</span>
-      </button>
-      <button data-v="calendario" class="dock-btn" type="button" aria-label="Calendario">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>
-        <span>CALENDARIO</span>
-      </button>
+
+      <div class="listen-copy">
+        <p id="listen-title" class="listen-title">Listening...</p>
+        <p id="listen-sub" class="listen-sub">speak now, sir, Jacbil.</p>
+      </div>
+
+      <canvas id="wave-canvas" class="listen-wave" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- Navegación inferior curva estilo sci-fi: HOME APPS JARVIS ALERTS PROFILE -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <svg class="nav-arch" viewBox="0 0 390 88" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="navLineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(0,175,255,0.12)"/>
+            <stop offset="30%" stop-color="rgba(48,206,255,0.68)"/>
+            <stop offset="50%" stop-color="rgba(185,246,255,0.95)"/>
+            <stop offset="70%" stop-color="rgba(48,206,255,0.68)"/>
+            <stop offset="100%" stop-color="rgba(0,175,255,0.12)"/>
+          </linearGradient>
+          <linearGradient id="navFillGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(8,26,48,0.88)"/>
+            <stop offset="100%" stop-color="rgba(2,6,14,0.98)"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,26 L124,26 C144,26 154,2 195,2 C236,2 246,26 266,26 L390,26 L390,88 L0,88 Z" fill="url(#navFillGrad)"/>
+        <path d="M0,26 L124,26 C144,26 154,2 195,2 C236,2 246,26 266,26 L390,26" fill="none" stroke="url(#navLineGrad)" stroke-width="1.35"/>
+      </svg>
+
+      <div class="nav-items">
+        <button data-v="inicio" class="nav-btn is-active" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h5v-5.5h4V20h5V9.5"/></svg>
+          <span>HOME</span>
+        </button>
+
+        <button data-v="modulos" class="nav-btn" type="button" aria-label="Apps y Módulos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/></svg>
+          <span>APPS</span>
+        </button>
+
+        <button data-v="chat" class="nav-btn nav-center" type="button" aria-label="JARVIS Chat">
+          <span class="mini-arc-wrap" aria-hidden="true">
+            <canvas id="mini-arc-canvas"></canvas>
+          </span>
+          <span>JARVIS</span>
+        </button>
+
+        <button data-v="calendario" class="nav-btn" type="button" aria-label="Alerts y Calendario">
+          <span class="icon-badge-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.73 20a2 2 0 0 1-3.46 0"/></svg>
+            <i class="notif-dot" aria-hidden="true"></i>
+          </span>
+          <span>ALERTS</span>
+        </button>
+
+        <button data-v="ajustes" class="nav-btn" type="button" aria-label="Profile y Ajustes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.8-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+          <span>PROFILE</span>
+        </button>
+      </div>
     </nav>
   </section>
 
-  <!-- MÓDULOS (reúne funciones existentes sin saturar la pantalla principal) -->
+  <!-- MÓDULOS / APPS -->
   <section id="modulos" class="vista" hidden>
     <div class="vista-bar">
-      <button class="volver" type="button">‹ Inicio</button>
+      <button class="volver" type="button">‹ Home</button>
       <h2>Módulos</h2>
       <span class="spacer"></span>
     </div>
@@ -97,10 +179,28 @@
       </button>
 
       <div class="modules-grid">
+        <button class="module-card" type="button" data-go="chat" aria-label="Chat inteligente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <strong>Chat</strong>
+          <small>Hablar y escribir</small>
+        </button>
+
+        <button class="module-card" type="button" data-go="calendario" aria-label="Agenda y calendario">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>
+          <strong>Calendario</strong>
+          <small>Eventos y alertas</small>
+        </button>
+
+        <button class="module-card" type="button" data-go="energia" aria-label="Energía y tareas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5h6.5L10 22l9.5-11.5H13z"/></svg>
+          <strong>Energía</strong>
+          <small>Batería y tareas</small>
+        </button>
+
         <button id="mini" class="module-card" type="button" aria-label="Voz rápida">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
           <strong>Voz rápida</strong>
-          <small>Hablar con JARVIX</small>
+          <small>Escuchar ahora</small>
         </button>
 
         <button class="module-card" type="button" data-go="imagen" aria-label="Estudio de imagen">
@@ -114,22 +214,16 @@
           <strong>Ajustes</strong>
           <small>Tema, letra y llave</small>
         </button>
-
-        <button class="module-card" type="button" data-go="calendario" aria-label="Agenda y calendario">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>
-          <strong>Agenda</strong>
-          <small>Eventos y tareas</small>
-        </button>
       </div>
 
       <p id="nota" role="status" class="suave"></p>
     </div>
   </section>
 
-  <!-- CALENDARIO -->
+  <!-- CALENDARIO / ALERTS -->
   <section id="calendario" class="vista" hidden>
     <div class="vista-bar">
-      <button class="volver" type="button">‹ Inicio</button>
+      <button class="volver" type="button">‹ Home</button>
       <h2>Calendario</h2>
       <span class="spacer"></span>
     </div>
@@ -158,10 +252,10 @@
     </div>
   </section>
 
-  <!-- AJUSTES Y PANEL -->
+  <!-- AJUSTES Y PANEL / PROFILE -->
   <section id="ajustes" class="vista" hidden>
     <div class="vista-bar">
-      <button class="volver" type="button">‹ Inicio</button>
+      <button class="volver" type="button">‹ Home</button>
       <h2>Mi panel</h2>
       <span class="spacer"></span>
     </div>
@@ -208,11 +302,11 @@
     </div>
   </section>
 
-  <!-- CHAT -->
+  <!-- CHAT / JARVIS -->
   <section id="chat" class="vista" hidden>
     <div class="vista-bar">
-      <button class="volver" type="button">‹ Inicio</button>
-      <h2>Chat</h2>
+      <button class="volver" type="button">‹ Home</button>
+      <h2>J.A.R.V.I.S. Chat</h2>
       <span class="spacer"></span>
     </div>
 
@@ -233,7 +327,7 @@
   <!-- IMAGEN -->
   <section id="imagen" class="vista" hidden>
     <div class="vista-bar">
-      <button class="volver" type="button">‹ Inicio</button>
+      <button class="volver" type="button">‹ Home</button>
       <h2>Imagen</h2>
       <span class="spacer"></span>
     </div>
@@ -251,7 +345,7 @@
   <!-- ENERGÍA -->
   <section id="energia" class="vista" hidden>
     <div class="vista-bar">
-      <button class="volver" type="button">‹ Inicio</button>
+      <button class="volver" type="button">‹ Home</button>
       <h2>Energía</h2>
       <span class="spacer"></span>
     </div>

@@ -1,4 +1,4 @@
-const C = "jarvix-v8";
+const C = "jarvix-v9";
 const F = [
   "./",
   "index.html",

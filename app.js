@@ -1,8 +1,9 @@
 const $=id=>document.getElementById(id);
 const leer=k=>{try{return localStorage.getItem("jp_"+k);}catch(e){return null;}};
 const guardar=(k,v)=>{try{localStorage.setItem("jp_"+k,v);return true;}catch(e){return false;}};
-const ver=id=>{document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id);$("saludo").textContent="A su servicio, "+trato();if(id==="energia")estado();if(id==="calendario")pintarCalendario();if(id==="inicio")window.jarvixReactor?.refresh?.();const nom=leer("nombre");$("quien").textContent=nom||"Señor";if($("perfil-nombre"))$("perfil-nombre").textContent=nom||"Mi panel";caras();};
+const ver=id=>{document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id);if($("saludo"))$("saludo").textContent="A su servicio, "+trato();document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("is-active",b.dataset.v===id));if(id==="energia"){estado();window.jarvixRefreshEnergia?.();}if(id==="calendario")pintarCalendario();if(id==="inicio"){actualizarPwr();window.jarvixReactor?.refresh?.();}const nom=leer("nombre");if($("quien"))$("quien").textContent=nom||"Señor";if($("perfil-nombre"))$("perfil-nombre").textContent=nom||"Mi panel";caras();};
 function trato(){const n=(leer("nombre")||"").replace(/^señor\s*/i,"").trim();return n?"Señor "+n.split(" ")[0]:"Señor";}
+function actualizarPwr(){const el=$("pwr-val");if(!el)return;navigator.getBattery?.().then(b=>{el.textContent=Math.round(b.level*100)+"%";}).catch(()=>{});}
 function estado(){$("estado").textContent="Internet: "+(navigator.onLine?"conectado":"sin conexión")+" · Idioma: Español (Nicaragua)";($("permisos-slot")||$("energia")).append($("lista"));}
 const PERMISOS=[["micro","Micrófono",async()=>{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());}],
 ["avisos","Notificaciones",async()=>{if(await Notification.requestPermission()!=="granted")throw 0;}],
@@ -14,9 +15,11 @@ PERMISOS.forEach(([id,nombre,pedir])=>{const b=document.createElement("button");
 $("entrar").onclick=()=>{const n=$("nombre").value.trim();if(!n)return $("nombre").focus();guardar("nombre",n);guardar("idioma","es-NI");ver("permisos");};
 $("listo").onclick=()=>{guardar("listo","1");ver("inicio");};
 $("mini").onclick=()=>$("nota").textContent="La voz llega en otro día, Señor.";
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>ver(b.dataset.v));
+document.querySelectorAll("nav button,[data-v]").forEach(b=>{if(b.dataset.v)b.onclick=()=>ver(b.dataset.v);});
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>ver(b.dataset.go));
 document.querySelectorAll(".volver").forEach(b=>b.onclick=()=>ver("inicio"));
+if($("btn-wave-top"))$("btn-wave-top").onclick=()=>{const r=window.jarvixReactor;if(!r)return;r.setMode(r.getMode()==="idle"?"listening":"idle");r.pulse();};
+actualizarPwr();
 // Día 2
 function caras(){document.querySelectorAll(".cara").forEach(c=>{const f=leer("foto");c.style.backgroundImage=f?`url(${f})`:"";c.textContent=f?"":(leer("nombre")||"S")[0].toUpperCase();});}
 $("foto").onchange=e=>{const a=e.target.files[0];if(!a)return;const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),l=Math.min(i.width,i.height);c.width=c.height=256;c.getContext("2d").drawImage(i,(i.width-l)/2,(i.height-l)/2,l,l,0,0,256,256);if(!guardar("foto",c.toDataURL("image/jpeg",.85)))alert("No se pudo guardar la foto, Señor.");URL.revokeObjectURL(i.src);caras();};i.src=URL.createObjectURL(a);};
